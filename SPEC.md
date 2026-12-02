@@ -900,6 +900,7 @@ CDC2026/
     public/
       data/v1/                       pipeline outputs (committed)
       favicon.svg
+      og-image.jpg                   link preview image (site/README.md, "Link preview")
     src/
       main.tsx, App.tsx
       styles/tokens.css, styles/globals.css

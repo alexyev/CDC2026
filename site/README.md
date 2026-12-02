@@ -68,6 +68,23 @@ That turns off the script's history tracking, which would otherwise count every 
 The result is one page view per visit, recorded as `/` with no query string, so shared view links are not recorded either.
 To check a deployment, load it and confirm the request for `/_vercel/insights/script.js` returns 200.
 
+### Link preview
+
+A shared link shows a card built from the Open Graph and Twitter tags in [`index.html`](index.html) and the image [`public/og-image.jpg`](public/og-image.jpg), 1200 x 630.
+The tags name the image by its absolute production URL, `https://schoolscape.alexanderyevchenko.com/og-image.jpg`, so a preview of any deployment shows the production image.
+The image is a capture of the production app, not a drawing, and carries no text overlay; the card shows the title and description beside it.
+It frames the third story as a comparison: Education × Health with California and Florida pinned in compare mode.
+
+To redo it after a change to the map or the data:
+
+1. Set the browser viewport to 1524 x 800 CSS px at device scale factor 1.5 (2286 x 1200 device px, the 1200 x 630 ratio).
+2. Open `https://schoolscape.alexanderyevchenko.com/?l=education,health&cmp=state:06,state:12&v=3.72/38.7/-89.2` and wait for the scatter to draw.
+3. Minimize Ask the map, search, the layer dock, and the legend with their `-` buttons, so the compare panel gets the full height and ends after the Education strips.
+4. Hide the minimized Ask the map and search pills, the favorites and About buttons, the breadcrumb row, and the Legend pill (set `visibility: hidden` on each from the console), move the pointer off the map, and blur the focused element.
+5. Screenshot the viewport, then scale it to 1200 x 630 and save it as a JPEG near quality 90 (about 160 KB): `sips -s format jpeg -s formatOptions 90 -z 630 1200 shot.png --out public/og-image.jpg`.
+
+Social sites cache a card for days, so after replacing the image, rescrape the URL in each site's card debugger to see the new one.
+
 ## Caching
 
 | Path        | `Cache-Control`                       | Why                                                                 |
